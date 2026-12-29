@@ -1,44 +1,73 @@
-<h1>My To Do List</h1>
-
-
-<img src="https://github.com/eozkanch/ToDoApp/blob/main/src/project.jpeg" witdth ="400px">
-
-<h3>Description</h3>
-
-ToDo List is a comprehensive task management application that helps users track their daily tasks. This application allows users to create, complete, and manage their to-do lists and notes. Users can easily track their tasks, prioritize them, and optimize their organization.
-
-<h3>Features</h3>
-
-Users can add, edit, and delete new notes.
-Completed tasks can be marked and highlighted.
-Priorities can be assigned to tasks.
-User-friendly interface and user experience.
-Responsive design for seamless operation on different devices.
-
-<h3>Technologies Used</h3>
-
-React: Used for building a modern and interactive user interface.
-Bootstrap: Preferred framework for quick and stylish design.
-Material-UI: Used to customize the style of certain components and provide a modern look to the user interface.
-API Integration: Integration with an MockAPI for data storage and management.
-
-<h3>Installation</h3>
-
-Clone the project repository to your local machine.
-Navigate to the cloned directory: cd project-directory
-Install the required packages by running the command: npm install.
-Start the application by running the command: npm start.
-
-<h3>Contribution</h3>
-
-To contribute, you can follow these steps:
-
-Fork this project to your own repository.
-Create a new branch: git checkout -b feature/your-feature.
-Make your changes and commit them: git commit -m 'Description'.
-Push to your forked repository: git push origin feature/your-feature.
-Create a Pull Request.
-
-
-
 # ToDoApp
+
+A task manager that runs entirely in your browser, under a sky that follows the time of day. No account, no server: your tasks stay on your device.
+
+## Screenshots
+
+### Desktop
+
+![Desktop view: sidebar, today's tasks under the day arc, calendar and agenda](docs/screenshots/desktop.png)
+
+### Mobile
+
+<img src="docs/screenshots/mobile.png" alt="Mobile view: today's tasks in the evening sky" width="320" />
+
+## Features
+
+**Tasks**
+- Quick add in one line: `Write report tomorrow 15:00 #work @urgent !1`
+- Priority, date and time, notes, projects, tags and subtasks
+- Inbox, Today, Upcoming, Completed, per-day and search views
+- Drag to reorder, and undo after completing or deleting
+
+**Interface**
+- A live WebGL sky that moves through dawn, day, sunset and night
+- A day arc showing the current time and today's timed tasks
+- Glass panels, with a calendar, agenda and weekly chart on wide screens
+- Keyboard shortcuts (`?`) and a command palette (`Cmd/Ctrl + K`)
+- Swipe to complete or postpone on touch screens
+- Light and dark themes, English and Turkish
+
+**Offline and data**
+- Works offline and can be installed as an app
+- Back up to a JSON file and restore from it
+
+## Quick add syntax
+
+| Type | Example | Meaning |
+| --- | --- | --- |
+| Date | `today`, `tomorrow`, `friday`, `next week`, `15.01` | Due date (numbers are day.month) |
+| Time | `15:00` | Due time |
+| `#name` | `#work` | Project, created if it does not exist |
+| `@name` | `@home` | Tag |
+| `!1` to `!4` | `!1` | Priority, from urgent to normal |
+
+Turkish words such as `bugün`, `yarın` and `cuma` work too.
+
+## Your data
+
+Tasks are stored in IndexedDB in one browser on one device. They are not synced, and clearing browser data deletes them. Use **Settings → Download backup** to keep a copy.
+
+## Tech stack
+
+React 19, TypeScript, Vite, Tailwind CSS 4, Dexie (IndexedDB), Radix UI, dnd-kit, Motion, and a hand-written WebGL2 shader for the sky. Tested with Vitest, Playwright and axe.
+
+## Development
+
+Requires Node 24 or newer and pnpm.
+
+```bash
+pnpm install
+pnpm dev        # development server
+pnpm build      # type check and build into dist/
+pnpm lint
+pnpm test       # unit tests
+pnpm exec playwright install chromium   # once
+pnpm test:e2e   # browser tests
+```
+
+## Deployment
+
+Deploy to Vercel as a static site. No environment variables are needed; routing and security headers are in `vercel.json`.
+
+The original plan and technical decisions are in [plan.md](plan.md) (in Turkish).
